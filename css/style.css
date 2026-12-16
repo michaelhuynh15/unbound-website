@@ -162,6 +162,15 @@ h1, h2, h3, p { margin: 0; }
 .dev-body time { font-family: var(--head); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--violet-soft); }
 .dev-body h3 { text-align: left; font-size: 19px; line-height: 1.25; }
 .dev-body p { text-align: left; font-size: 15.5px; color: #e2d9c6; }
+.dev-feature { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 18px; align-items: start; }
+.dev-feature video { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: contain; display: block; background: #000; border: 1px solid #00000099; }
+.dev-feature .dev-body h3 { font-size: 22px; }
+.dev-more { margin-top: 6px; }
+.dev-more summary { cursor: pointer; font-family: var(--head); font-weight: 700; font-size: 12.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); padding: 4px 0; }
+.dev-more summary:hover { color: var(--gold-hi); }
+.dev-more[open] summary { margin-bottom: 8px; }
+.dev-more p { text-align: left; font-size: 15.5px; color: #e2d9c6; margin-bottom: 10px; }
+@media (max-width: 860px) { .dev-feature { grid-template-columns: 1fr; } }
 .more { margin-top: auto; padding-top: 8px; font-family: var(--head); font-weight: 700; font-size: 12.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); text-decoration: none; }
 .more::after { content: " \203A"; }
 .more:hover { color: var(--gold-hi); text-decoration: underline; }
