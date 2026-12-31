@@ -121,7 +121,8 @@ h1, h2, h3, p { margin: 0; }
 .rune-a { width: 620px; height: 620px; left: -200px; top: 60px; }
 .rune-b { width: 520px; height: 520px; right: -170px; bottom: 120px; animation-direction: reverse; color: var(--gold-lo); opacity: .22; }
 @keyframes spin { to { transform: rotate(360deg); } }
-.medallions { display: flex; justify-content: center; gap: clamp(20px, 6vw, 90px); flex-wrap: wrap; margin-bottom: 44px; }
+.medallions { display: flex; justify-content: center; gap: clamp(20px, 3vw, 44px); flex-wrap: wrap; margin-bottom: 44px; }
+@media (min-width: 760px) { .medallions { flex-wrap: nowrap; } }
 .medal { display: flex; flex-direction: column; align-items: center; width: min(250px, 70vw); }
 .medal-ring { position: relative; width: 100%; aspect-ratio: 1; border-radius: 50%; padding: 7px; background: conic-gradient(from 30deg, #f6e3a1, #9c7a2f, #f6e3a1, #7b5a1c, #f6e3a1); box-shadow: 0 0 36px #8a4dff66, 0 8px 24px #000b; }
 .medal-ring::before { content: ""; position: absolute; inset: 3px; border-radius: 50%; border: 2px solid #0b0716; z-index: 2; pointer-events: none; }
