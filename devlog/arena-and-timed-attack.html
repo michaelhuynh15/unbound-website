@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Combat Arena and Timed Attack | Unbound</title>
+<meta name="description" content="Two places to test your hero opened in the Town, each with ranks to earn, and one of them moved house twice.">
+<meta name="theme-color" content="#0b0716">
+<link rel="icon" href="../assets/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="../assets/favicon-180.png">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://playunboundrpg.com/devlog/arena-and-timed-attack.html">
+<meta property="og:title" content="The Combat Arena and Timed Attack | Unbound">
+<meta property="og:description" content="Two places to test your hero opened in the Town, each with ranks to earn, and one of them moved house twice.">
+<meta property="og:image" content="https://playunboundrpg.com/assets/devlog/arena-and-timed-attack/arena-ring.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Lora:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="gem" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e6c8ff"/><stop offset=".5" stop-color="#9b5cff"/><stop offset="1" stop-color="#4a1d9c"/></linearGradient>
+    <symbol id="crystal" viewBox="0 0 32 32"><path d="M16 2l9 11-9 17L7 13z" fill="url(#gem)" stroke="#e8c26a" stroke-width="1.4" stroke-linejoin="round"/><path d="M7 13h18M16 2l-3 11 3 17 3-17z" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width=".8"/></symbol>
+    <symbol id="rune-circle" viewBox="0 0 400 400">
+      <g fill="none" stroke="currentColor" stroke-linecap="round">
+        <circle cx="200" cy="200" r="196" stroke-width="1.5"/>
+        <circle cx="200" cy="200" r="184" stroke-width="1" stroke-dasharray="2 7"/>
+        <circle cx="200" cy="200" r="160" stroke-width="2" stroke-dasharray="26 9 4 9"/>
+        <circle cx="200" cy="200" r="132" stroke-width="1"/>
+        <circle cx="200" cy="200" r="104" stroke-width="1.5" stroke-dasharray="1 5"/>
+        <path d="M200 70l17 130-17 130-17-130z" stroke-width="1" opacity=".7"/>
+        <path d="M70 200l130-17 130 17-130 17z" stroke-width="1" opacity=".7"/>
+        <path d="M108 108l92 24 92-24-24 92 24 92-92-24-92 24 24-92z" stroke-width=".8" opacity=".5"/>
+      </g>
+      <g fill="currentColor"><path d="M200 2l5 6-5 6-5-6zM200 386l5 6-5 6-5-6zM2 200l6-5 6 5-6 5zM386 200l6-5 6 5-6 5z"/></g>
+    </symbol>
+    <symbol id="i-swords" viewBox="0 0 24 24"><path d="M4 4l8 8M20 4l-8 8M3 21l6-6M21 21l-6-6M4 4v4l3 1M20 4v4l-3 1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-tree" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="M12 7v5M12 12L6 17.5M12 12l6 5.5"/></g></symbol>
+    <symbol id="i-discord" viewBox="0 0 24 24"><path fill="currentColor" d="M19.3 5.3A17 17 0 0 0 15.1 4l-.5 1a15 15 0 0 0-5.2 0l-.5-1A17 17 0 0 0 4.7 5.3C2 9.3 1.3 13.2 1.6 17a17 17 0 0 0 5.2 2.6l1.1-1.8c-.6-.2-1.2-.5-1.7-.9l.4-.3a12 12 0 0 0 10.8 0l.4.3c-.5.4-1.1.7-1.7.9l1.1 1.8A17 17 0 0 0 22.4 17c.4-4.500-.7-8.400-3.100-11.700zM8.700 14.700c-1 0-1.800-.9-1.800-2s.8-2 1.800-2 1.800.9 1.800 2-.8 2-1.800 2zm6.600 0c-1 0-1.800-.9-1.800-2s.8-2 1.800-2 1.800.9 1.800 2-.8 2-1.800 2z"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path fill="currentColor" d="M12 22a2.2 2.2 0 0 0 2.2-2.2H9.8A2.2 2.2 0 0 0 12 22zm6.6-6.1V11a6.6 6.6 0 0 0-5.1-6.4V3.8a1.5 1.5 0 1 0-3 0v.8A6.6 6.6 0 0 0 5.4 11v4.9L3.3 18v1.1h17.4V18z"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M8 5v14l11-7z"/></symbol>
+    <symbol id="i-youtube" viewBox="0 0 24 24"><path fill="currentColor" d="M22 8.2c-.2-1.200-1-2-2.200-2.200C18 5.700 12 5.700 12 5.700s-6 0-7.800.3C3 6.200 2.200 7 2 8.200 1.700 10 1.700 12 1.700 12s0 2 .3 3.800c.2 1.200 1 2 2.200 2.200 1.800.3 7.800.3 7.800.3s6 0 7.800-.3c1.200-.2 2-1 2.200-2.200.3-1.800.3-3.800.3-3.800s0-2-.3-3.800zM10 15V9l5.200 3z"/></symbol>
+    <symbol id="i-tiktok" viewBox="0 0 24 24"><path fill="currentColor" d="M16.500 3c.3 2.300 1.600 3.700 3.800 3.900v3a7 7 0 0 1-3.700-1.100v6.100a5.700 5.700 0 1 1-5.700-5.700c.3 0 .6 0 .9.100v3.100a2.700 2.700 0 1 0 1.800 2.500V3z"/></symbol>
+    <symbol id="i-instagram" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/></g><circle cx="17.2" cy="6.8" r="1.2" fill="currentColor"/></symbol>
+  </defs>
+</svg>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header" id="top">
+  <div class="header-inner">
+    <a class="logo" href="../index.html" aria-label="Unbound, back to top"><img class="logo-img" src="../assets/logo-wordmark-sm.png" width="600" height="238" alt="Unbound"></a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span><span></span><span></span></button>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="../index.html#heroes">Heroes</a></li>
+        <li><a href="../index.html#spirits">Spirits</a></li>
+        <li><a href="../index.html#builds">Builds</a></li>
+        <li><a href="../index.html#gear">Gear</a></li>
+        <li><a href="../index.html#challenges">Challenges</a></li>
+        <li><a href="../devlogs.html">Devlog</a></li>
+        <li><a href="../index.html#community">Community</a></li>
+      </ul>
+      <a class="btn btn-crimson btn-sm" href="https://www.kickstarter.com/projects/unboundrpg/unbound-a-dark-fantasy-hd-2d-action-rpg" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-bell"/></svg>Follow on Kickstarter</a>
+      <a class="btn btn-gold btn-sm" href="https://discord.gg/uZpwYq6YR" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-discord"/></svg>Join the Discord</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<article class="section post">
+  <div class="wrap">
+    <h1 class="sec-title">The Combat Arena and Timed Attack</h1>
+    <time datetime="2026-12-24">November 16 to December 24, 2026</time>
+    <p class="post-sum">Two places to test your hero opened in the Town, each with ranks to earn, and one of them moved house twice.</p>
+    <p>The Town already had a yard with straw dummies and a round arena. The Drill Sergeant could time you in a plain text menu, and in the arena the same few foes came back for ever. There were no ranks and nothing to win.</p>
+    <p>On November 16 her menu became Timed Attack: do as much damage as you can to a dummy in 10, 30 or 60 seconds. It keeps your best result, and each rank from C to S pays a reward once.</p>
+    <figure><img class="frame" src="../assets/devlog/arena-and-timed-attack/timed-attack-first.jpg" width="1280" height="720" loading="lazy" alt="The first Timed Attack page: a fighter and a straw dummy on an empty dark stage"><figcaption>Before: the first Timed Attack page, with a plain stage.</figcaption></figure>
+    <figure><img class="frame" src="../assets/devlog/arena-and-timed-attack/timed-attack-later.jpg" width="1280" height="720" loading="lazy" alt="The later Timed Attack page with a painted courtyard and rank badges"><figcaption>After: later in November, with a painted courtyard and rank badges.</figcaption></figure>
+    <p>My first ranks were far too low. For 30 seconds, an S asked for 110,000 damage. Then I measured a hero with the best gear and every skill, and some dealt more than two million. An S has asked for 1.8 million since.</p>
+    <p>The same day the Arena Master opened the Combat Arena, with four modes: Battle Trial, Survival, Boss Rush and Arena Duel, each at four difficulties. Before the day was over I had made it twice as hard, with double health and double damage for every enemy.</p>
+    <figure><img class="frame" src="../assets/devlog/arena-and-timed-attack/arena-screen.jpg" width="1280" height="720" loading="lazy" alt="The Combat Arena page with the Arena Master, four modes and four difficulties"><figcaption>The Arena Master's page in late November.</figcaption></figure>
+    <p>The ring first stood inside the Town, where it took more room than the plaza. On November 22 it became a place of its own. You talk to the Arena Master, fight, and come back to the Town. The free practice in the ring was dropped for this.</p>
+    <figure><img class="frame" src="../assets/devlog/arena-and-timed-attack/arena-ring.jpg" width="1280" height="720" loading="lazy" alt="The Minotaur fighting two enemies on a round stone floor with water around it"><figcaption>November 22: the ring on its own ground.</figcaption></figure>
+    <p>On December 24 the ring made way for a new arena in 3D, with rows of seats and a crowd.</p>
+    <figure><img class="frame" src="../assets/devlog/arena-and-timed-attack/arena-3d.jpg" width="1280" height="510" loading="lazy" alt="The Wizard and his wolf on the sand of a large arena with a golden gate"><figcaption>The 3D arena while it was being built, still oval. The finished one is a circle.</figcaption></figure>
+    <nav class="post-nav" aria-label="More devlogs"><a class="more" href="boss-courts.html">Older: Every boss gets a court, a gate and phases</a><a class="more" href="towers.html">Newer: Two towers to climb</a></nav>
+    <p class="post-all"><a class="btn btn-gold" href="../devlogs.html">All devlogs</a></p>
+  </div>
+</article>
+</main>
+
+<footer class="site-footer">
+  <div class="foot-inner">
+    <a class="logo logo-sm" href="../index.html" aria-label="Unbound, back to top"><img class="logo-img" src="../assets/logo-wordmark-sm.png" width="600" height="238" alt="Unbound"></a>
+    <p class="foot-tag">Bound to a Spirit. Unbound by fate.</p>
+    <nav aria-label="Footer">
+      <ul>
+        <li><a href="../index.html#heroes">Heroes</a></li><li><a href="../index.html#spirits">Spirits</a></li><li><a href="../index.html#builds">Builds</a></li><li><a href="../index.html#gear">Gear</a></li><li><a href="../index.html#challenges">Challenges</a></li><li><a href="../devlogs.html">Devlog</a></li><li><a href="../index.html#community">Community</a></li>
+      </ul>
+    </nav>
+    <ul class="foot-social">
+      <li><a href="https://www.kickstarter.com/projects/unboundrpg/unbound-a-dark-fantasy-hd-2d-action-rpg" target="_blank" rel="noopener" aria-label="Kickstarter"><svg aria-hidden="true"><use href="#i-bell"/></svg></a></li>
+      <li><a href="https://discord.gg/uZpwYq6YR" target="_blank" rel="noopener" aria-label="Discord"><svg aria-hidden="true"><use href="#i-discord"/></svg></a></li>
+      <li><a href="https://www.youtube.com/@unboundrpg" target="_blank" rel="noopener" aria-label="YouTube"><svg aria-hidden="true"><use href="#i-youtube"/></svg></a></li>
+      <li><a href="https://www.tiktok.com/@unboundrpg2027" target="_blank" rel="noopener" aria-label="TikTok"><svg aria-hidden="true"><use href="#i-tiktok"/></svg></a></li>
+      <li><a href="https://www.instagram.com/unboundrpg2027/" target="_blank" rel="noopener" aria-label="Instagram"><svg aria-hidden="true"><use href="#i-instagram"/></svg></a></li>
+    </ul>
+    <p class="copy">&copy; 2026 Unbound</p>
+  </div>
+</footer>
+
+<script src="../js/main.js"></script>
+</body>
+</html>

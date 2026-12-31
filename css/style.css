@@ -175,6 +175,17 @@ h1, h2, h3, p { margin: 0; }
 .more::after { content: " \203A"; }
 .more:hover { color: var(--gold-hi); text-decoration: underline; }
 
+/* one devlog's own page, and the button to all of them */
+.post .wrap { width: min(860px, 100% - 2 * var(--gutter)); }
+.post time { display: block; text-align: center; font-family: var(--head); font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--violet-soft); }
+.post p { margin-top: 18px; }
+.post .post-sum { font-size: 20px; color: var(--gold-hi); text-align: center; }
+.post figure { margin: 26px 0 8px; }
+.post figure img { width: 100%; padding: 6px; }
+.post figcaption { margin-top: 10px; font-size: 15px; font-style: italic; text-align: center; color: var(--muted); }
+.post-nav { display: flex; justify-content: space-between; gap: 14px 28px; flex-wrap: wrap; margin-top: 34px; border-top: 1px solid #e8c26a55; padding-top: 10px; }
+.post-all { text-align: center; margin-top: 34px; }
+
 /* community */
 .join-banner { max-width: 760px; margin: 0 auto 28px; padding: 14px 70px; text-align: center; background: linear-gradient(90deg, #4a0a18, #8a1228 20%, #8a1228 80%, #4a0a18); border: 2px solid var(--gold); clip-path: polygon(24px 0, calc(100% - 24px) 0, 100% 50%, calc(100% - 24px) 100%, 24px 100%, 0 50%); box-shadow: inset 0 0 0 3px #5c0c1c; }
 .join-banner h2 { font-family: var(--head); font-weight: 700; font-size: clamp(20px, 3vw, 32px); letter-spacing: .08em; text-transform: uppercase; color: var(--gold-hi); text-shadow: 0 2px 0 #000; }

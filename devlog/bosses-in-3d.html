@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The bosses in 3D, and their new fights | Unbound</title>
+<meta name="description" content="The bosses of all five maps are now 3D figures that still read as pixel art, and each one has a new fight with a last trick of its own.">
+<meta name="theme-color" content="#0b0716">
+<link rel="icon" href="../assets/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="../assets/favicon-180.png">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://playunboundrpg.com/devlog/bosses-in-3d.html">
+<meta property="og:title" content="The bosses in 3D, and their new fights | Unbound">
+<meta property="og:description" content="The bosses of all five maps are now 3D figures that still read as pixel art, and each one has a new fight with a last trick of its own.">
+<meta property="og:image" content="https://playunboundrpg.com/assets/devlog/bosses-in-3d/05-monarch-model.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Lora:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="gem" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e6c8ff"/><stop offset=".5" stop-color="#9b5cff"/><stop offset="1" stop-color="#4a1d9c"/></linearGradient>
+    <symbol id="crystal" viewBox="0 0 32 32"><path d="M16 2l9 11-9 17L7 13z" fill="url(#gem)" stroke="#e8c26a" stroke-width="1.4" stroke-linejoin="round"/><path d="M7 13h18M16 2l-3 11 3 17 3-17z" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width=".8"/></symbol>
+    <symbol id="rune-circle" viewBox="0 0 400 400">
+      <g fill="none" stroke="currentColor" stroke-linecap="round">
+        <circle cx="200" cy="200" r="196" stroke-width="1.5"/>
+        <circle cx="200" cy="200" r="184" stroke-width="1" stroke-dasharray="2 7"/>
+        <circle cx="200" cy="200" r="160" stroke-width="2" stroke-dasharray="26 9 4 9"/>
+        <circle cx="200" cy="200" r="132" stroke-width="1"/>
+        <circle cx="200" cy="200" r="104" stroke-width="1.5" stroke-dasharray="1 5"/>
+        <path d="M200 70l17 130-17 130-17-130z" stroke-width="1" opacity=".7"/>
+        <path d="M70 200l130-17 130 17-130 17z" stroke-width="1" opacity=".7"/>
+        <path d="M108 108l92 24 92-24-24 92 24 92-92-24-92 24 24-92z" stroke-width=".8" opacity=".5"/>
+      </g>
+      <g fill="currentColor"><path d="M200 2l5 6-5 6-5-6zM200 386l5 6-5 6-5-6zM2 200l6-5 6 5-6 5zM386 200l6-5 6 5-6 5z"/></g>
+    </symbol>
+    <symbol id="i-swords" viewBox="0 0 24 24"><path d="M4 4l8 8M20 4l-8 8M3 21l6-6M21 21l-6-6M4 4v4l3 1M20 4v4l-3 1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-tree" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="M12 7v5M12 12L6 17.5M12 12l6 5.5"/></g></symbol>
+    <symbol id="i-discord" viewBox="0 0 24 24"><path fill="currentColor" d="M19.3 5.3A17 17 0 0 0 15.1 4l-.5 1a15 15 0 0 0-5.2 0l-.5-1A17 17 0 0 0 4.7 5.3C2 9.3 1.3 13.2 1.6 17a17 17 0 0 0 5.2 2.6l1.1-1.8c-.6-.2-1.2-.5-1.7-.9l.4-.3a12 12 0 0 0 10.8 0l.4.3c-.5.4-1.1.7-1.7.9l1.1 1.8A17 17 0 0 0 22.4 17c.4-4.500-.7-8.400-3.100-11.700zM8.700 14.700c-1 0-1.800-.9-1.800-2s.8-2 1.800-2 1.800.9 1.800 2-.8 2-1.800 2zm6.600 0c-1 0-1.800-.9-1.800-2s.8-2 1.800-2 1.800.9 1.800 2-.8 2-1.800 2z"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path fill="currentColor" d="M12 22a2.2 2.2 0 0 0 2.2-2.2H9.8A2.2 2.2 0 0 0 12 22zm6.6-6.1V11a6.6 6.6 0 0 0-5.1-6.4V3.8a1.5 1.5 0 1 0-3 0v.8A6.6 6.6 0 0 0 5.4 11v4.9L3.3 18v1.1h17.4V18z"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M8 5v14l11-7z"/></symbol>
+    <symbol id="i-youtube" viewBox="0 0 24 24"><path fill="currentColor" d="M22 8.2c-.2-1.200-1-2-2.200-2.200C18 5.700 12 5.700 12 5.700s-6 0-7.800.3C3 6.200 2.200 7 2 8.200 1.700 10 1.700 12 1.700 12s0 2 .3 3.800c.2 1.200 1 2 2.200 2.200 1.800.3 7.800.3 7.800.3s6 0 7.800-.3c1.200-.2 2-1 2.200-2.200.3-1.800.3-3.800.3-3.800s0-2-.3-3.800zM10 15V9l5.200 3z"/></symbol>
+    <symbol id="i-tiktok" viewBox="0 0 24 24"><path fill="currentColor" d="M16.500 3c.3 2.300 1.600 3.700 3.800 3.900v3a7 7 0 0 1-3.700-1.100v6.100a5.700 5.700 0 1 1-5.700-5.700c.3 0 .6 0 .9.100v3.100a2.700 2.700 0 1 0 1.800 2.500V3z"/></symbol>
+    <symbol id="i-instagram" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/></g><circle cx="17.2" cy="6.8" r="1.2" fill="currentColor"/></symbol>
+  </defs>
+</svg>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header" id="top">
+  <div class="header-inner">
+    <a class="logo" href="../index.html" aria-label="Unbound, back to top"><img class="logo-img" src="../assets/logo-wordmark-sm.png" width="600" height="238" alt="Unbound"></a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span><span></span><span></span></button>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="../index.html#heroes">Heroes</a></li>
+        <li><a href="../index.html#spirits">Spirits</a></li>
+        <li><a href="../index.html#builds">Builds</a></li>
+        <li><a href="../index.html#gear">Gear</a></li>
+        <li><a href="../index.html#challenges">Challenges</a></li>
+        <li><a href="../devlogs.html">Devlog</a></li>
+        <li><a href="../index.html#community">Community</a></li>
+      </ul>
+      <a class="btn btn-crimson btn-sm" href="https://www.kickstarter.com/projects/unboundrpg/unbound-a-dark-fantasy-hd-2d-action-rpg" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-bell"/></svg>Follow on Kickstarter</a>
+      <a class="btn btn-gold btn-sm" href="https://discord.gg/uZpwYq6YR" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-discord"/></svg>Join the Discord</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<article class="section post">
+  <div class="wrap">
+    <h1 class="sec-title">The bosses in 3D, and their new fights</h1>
+    <time datetime="2026-12-31">December 29 to 31, 2026</time>
+    <p class="post-sum">The bosses of all five maps are now 3D figures that still read as pixel art, and each one has a new fight with a last trick of its own.</p>
+    <p>Until now every boss was a flat drawing. That works while you look at him from one side, but I want you to be able to turn the camera, and a flat king looks flat. So I modelled them all: the Goblin Warlord King, the Lich King of Ashes, the Abyssal Overlord, the Voidbound Monarch, and Halric with Eirwen.</p>
+    <figure><img class="frame" src="../assets/devlog/bosses-in-3d/01-halric-before-after.jpg" width="944" height="924" loading="lazy" alt="Above, Halric and Eirwen as flat drawings on their ice floor; below, the same two as 3D figures joined by a rusty chain"><figcaption>Before, above: Halric and Eirwen as drawings, December 27. After, below: the 3D figures on the same floor. The chain now really hangs between them.</figcaption></figure>
+    <figure><img class="frame" src="../assets/devlog/bosses-in-3d/04-lich-before-after.jpg" width="1028" height="800" loading="lazy" alt="Left, the old Lich King in dark armour and a violet cape; right, a tall crowned skeleton with a torn blue cloth and a long sword"><figcaption>The Lich King got a new design. Left, before: the drawing in the game, too close to the Monarch. Right, after: the new model.</figcaption></figure>
+    <figure><img class="frame" src="../assets/devlog/bosses-in-3d/05-monarch-model.jpg" width="1080" height="990" loading="lazy" alt="The Voidbound Monarch in black and gold armour with a crimson scarf, holding a violet-edged greatsword"><figcaption>The Voidbound Monarch, the first boss I modelled.</figcaption></figure>
+    <p>I threw away two entrances. The Overlord and Halric first came up out of the ground, and I did not like it. Now the Overlord sits before his throne as a stone statue, and the stone cracks open. Halric wakes under snow, and Eirwen forms out of water.</p>
+    <figure><img class="frame" src="../assets/devlog/bosses-in-3d/02-overlord-statue.jpg" width="1184" height="1184" loading="lazy" alt="Four moments: a grey stone statue before a throne, glowing cracks, falling slabs, the Overlord awake"><figcaption>The Abyssal Overlord's new entrance.</figcaption></figure>
+    <figure><img class="frame" src="../assets/devlog/bosses-in-3d/03-king-leaves-throne.jpg" width="1232" height="1096" loading="lazy" alt="Four moments: the Goblin Warlord King slumps on his throne, stirs, leaps down and stands on the court"><figcaption>The Goblin Warlord King wakes and leaves his throne.</figcaption></figure>
+    <p>The fights are new as well. Each has two health bars, and halfway through the second comes the last trick. Lure the King's charge into a pillar. Watch which coffin the Lich's soul hides in. Strike the Overlord's valves while they glow white. Stand between the Monarch's lines. Carry a flame through Halric and Eirwen's storm to four dark lanterns. The bosses' health stays the same, but I expect the fights to last longer.</p>
+    <figure><img class="frame" src="../assets/devlog/bosses-in-3d/06-safe-lane.jpg" width="970" height="530" loading="lazy" alt="A round test floor covered in red fire, with one safe grey strip across the middle"><figcaption>The Monarch's last trick on my plain test floor: only the grey strip is safe.</figcaption></figure>
+    <p>All of this is in my own copy of the game and in its final tests. It is not released yet. Phones keep the earlier fights for now.</p>
+    <nav class="post-nav" aria-label="More devlogs"><a class="more" href="heroes-in-3d.html">Older: The heroes become 3D and stay pixel art</a><a class="more" href="townsfolk-in-3d.html">Newer: 63 townspeople and their animals in 3D</a></nav>
+    <p class="post-all"><a class="btn btn-gold" href="../devlogs.html">All devlogs</a></p>
+  </div>
+</article>
+</main>
+
+<footer class="site-footer">
+  <div class="foot-inner">
+    <a class="logo logo-sm" href="../index.html" aria-label="Unbound, back to top"><img class="logo-img" src="../assets/logo-wordmark-sm.png" width="600" height="238" alt="Unbound"></a>
+    <p class="foot-tag">Bound to a Spirit. Unbound by fate.</p>
+    <nav aria-label="Footer">
+      <ul>
+        <li><a href="../index.html#heroes">Heroes</a></li><li><a href="../index.html#spirits">Spirits</a></li><li><a href="../index.html#builds">Builds</a></li><li><a href="../index.html#gear">Gear</a></li><li><a href="../index.html#challenges">Challenges</a></li><li><a href="../devlogs.html">Devlog</a></li><li><a href="../index.html#community">Community</a></li>
+      </ul>
+    </nav>
+    <ul class="foot-social">
+      <li><a href="https://www.kickstarter.com/projects/unboundrpg/unbound-a-dark-fantasy-hd-2d-action-rpg" target="_blank" rel="noopener" aria-label="Kickstarter"><svg aria-hidden="true"><use href="#i-bell"/></svg></a></li>
+      <li><a href="https://discord.gg/uZpwYq6YR" target="_blank" rel="noopener" aria-label="Discord"><svg aria-hidden="true"><use href="#i-discord"/></svg></a></li>
+      <li><a href="https://www.youtube.com/@unboundrpg" target="_blank" rel="noopener" aria-label="YouTube"><svg aria-hidden="true"><use href="#i-youtube"/></svg></a></li>
+      <li><a href="https://www.tiktok.com/@unboundrpg2027" target="_blank" rel="noopener" aria-label="TikTok"><svg aria-hidden="true"><use href="#i-tiktok"/></svg></a></li>
+      <li><a href="https://www.instagram.com/unboundrpg2027/" target="_blank" rel="noopener" aria-label="Instagram"><svg aria-hidden="true"><use href="#i-instagram"/></svg></a></li>
+    </ul>
+    <p class="copy">&copy; 2026 Unbound</p>
+  </div>
+</footer>
+
+<script src="../js/main.js"></script>
+</body>
+</html>
